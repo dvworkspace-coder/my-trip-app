@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { signOut } from "next-auth/react";
 
 const tableHeaderStyle = {
   padding: "10px",
@@ -84,9 +85,15 @@ export default function AdminPage() {
     if (!isoString) return "N/A";
     const date = new Date(isoString);
     return (
-      date.toLocaleDateString() +
+      date.toLocaleDateString("en-US") +
       " @ " +
-      date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      date
+        .toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        })
+        .replace(/[\u202F\u00A0]/g, " ")
     );
   };
 
@@ -95,7 +102,33 @@ export default function AdminPage() {
 
   return (
     <div style={{ padding: 20, fontFamily: "sans-serif" }}>
-      <h1>Admin Dashboard: All Appointments ({appointments.length})</h1>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "10px",
+        }}
+      >
+        <h1 style={{ margin: 0 }}>
+          Admin Dashboard: All Appointments ({appointments.length})
+        </h1>
+        <button
+          onClick={() => signOut({ callbackUrl: "/login" })}
+          style={{
+            padding: "8px 16px",
+            background: "#333",
+            color: "white",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+            fontWeight: "bold",
+          }}
+        >
+          Log Out
+        </button>
+      </div>
+
       <p>
         Total Scheduled Appointments: <strong>{appointments.length}</strong>
       </p>
