@@ -1,0 +1,56 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String   @unique
+  phone       String
+  smsNumber   String?
+  address     String?
+  password    String
+  role        String     @default("RIDER")
+  createdAt   DateTime @default(now())
+
+  trips       Trip[]
+}
+
+model Trip {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  start     String
+  end       String
+  distance  Float
+  duration  String
+  cost      Float
+  createdAt DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id])
+  appointment Appointment?
+}
+
+model Appointment {
+  id          Int      @id @default(autoincrement())
+  tripId      Int      @unique
+  date        DateTime
+  startTime   DateTime
+  endTime     DateTime
+  createdAt   DateTime @default(now())
+  confirmCode String   @unique @default(cuid())
+
+  trip Trip @relation(fields: [tripId], references: [id])
+}
+
+model Settings {
+  id             Int      @id @default(1)
+  costPerMile    Float    @default(2.0)
+  costPerMinute  Float    @default(0.10)
+  minimumCharge  Float    @default(50.0)
+  updatedAt      DateTime @updatedAt
+}

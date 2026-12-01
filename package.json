@@ -4,12 +4,23 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.0.3",
+    "@auth/prisma-adapter": "^2.11.1",
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
+    "@prisma/client": "^6.19.2",
+    "@prisma/config": "^7.3.0",
+    "axios": "^1.13.2",
+    "dotenv": "^17.2.3",
+    "firebase-admin": "^14.5.1",
+    "nanoid": "^5.1.6",
+    "next": "^16.1.0",
+    "next-auth": "^4.24.7",
+    "prisma": "^6.19.2",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
