@@ -37,11 +37,17 @@ export default function LookupPage() {
     }
   }
 
-  const formatTime = (isoString) =>
-    new Date(isoString).toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-    });
+  const formatTime = (isoString) => {
+    if (!isoString) return "";
+    return new Date(isoString)
+      .toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      })
+      .replace(/[\u202F\u00A0]/g, " ");
+  };
+
   const formatDate = (isoString) =>
     new Date(isoString).toLocaleDateString("en-US", {
       weekday: "long",

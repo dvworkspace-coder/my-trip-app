@@ -44,11 +44,17 @@ function ConfirmationContent() {
     loadAppt();
   }, [confirmCode]);
 
-  const formatTime = (isoString) =>
-    new Date(isoString).toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+  const formatTime = (isoString) => {
+    if (!isoString) return "";
+    return new Date(isoString)
+      .toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      })
+      .replace(/[\u202F\u00A0]/g, " ");
+  };
+
   const formatDate = (isoString) => new Date(isoString).toLocaleDateString();
 
   if (loading) {
@@ -177,7 +183,7 @@ function ConfirmationContent() {
           <b>Date:</b> {date}
         </p>
         <p style={{ fontSize: "1.3em" }}>
-          <b>Time:</b> {start} – {end}
+          <b>Time:</b> {start} - {end}
         </p>
       </div>
 

@@ -2,8 +2,8 @@ import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
 // We'll use a simple, hardcoded check for the Admin login
-const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "supersecurepassword123"; // **CHANGE THIS TO A HASHED PASSWORD IN A REAL APP**
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 const authOptions = {
   providers: [
